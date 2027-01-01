@@ -77,14 +77,14 @@ img{display:block;max-width:100%}figure{margin:0}a{color:inherit}ul,ol,dl,dd{mar
 .sp{font-size:14px;line-height:1.7;margin:0 0 12px;color:#55545a}.tx{margin-bottom:6px}.size{font-size:15px}.note a{text-underline-offset:4px}
 .pr b{font:21px/1.5 var(--fr);letter-spacing:.03em}.pr small{font-size:14px;margin-left:4px}
 .pr{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;font-weight:500;border-top:1px solid var(--line);padding-top:10px}
-.pr em{font-style:normal;font-size:14px;line-height:1;padding:11px 14px;border:1px solid var(--ruri);color:var(--ruri);white-space:nowrap;transition:background .25s,color .25s}.feat a:hover .pr em{background:var(--ruri);color:#fff}
+.pr em{font-style:normal;font-size:14px;line-height:1;padding:11px 14px;border:1px solid var(--ruri);background:var(--ruri);color:#fff;white-space:nowrap;transition:background .25s,color .25s}.feat a:hover .pr em{background:#fff;color:var(--ruri)}
 .wear{position:relative;isolation:isolate;background:var(--wine);color:#fff}.wear .damask{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .wear .band{padding-block:clamp(64px,8vw,112px)}
 .wear-h{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(36px,6vw,90px);align-items:center;margin-bottom:clamp(32px,4.4vw,60px)}
 .wear-h h3{font-size:clamp(28px,3.9vw,50px);letter-spacing:.03em}.wear-h h3 span{display:inline-block}.wear-h p{margin:0}
-.wear-g{display:grid;grid-template-columns:5fr 3.1fr 4.2fr;gap:clamp(16px,2.4vw,34px)}
+.wear-g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,34px)}
 .wear-g a{text-decoration:none;text-align:center}.fm{display:block;padding:10px;border:1px solid var(--gold);background:var(--wine)}.fm img{width:100%;height:clamp(300px,40vw,560px);object-fit:cover;object-position:50% 30%}
-.wear-g a:last-child img{object-position:22% 50%}.wear-g b{display:inline-block;margin-top:14px;font:500 17px/1.6 var(--min);letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid var(--gold)}
+.wear-g a:last-child img{object-position:22% 50%}.wear-g b{display:inline-block;margin-top:14px;font:500 17px/1.6 var(--min);letter-spacing:.06em;padding-bottom:4px;border-bottom:1px solid var(--gold)}.wear-g small{display:block;font-size:15px;margin-top:8px;color:#ecd9ac}.wear-g small i{font-style:normal;margin-left:.5em}
 .kiito{background:var(--ink);color:#fff}.kiito .band{padding-block:clamp(64px,8vw,112px)}
 .wall-h{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(36px,6vw,90px);align-items:center;margin-bottom:clamp(28px,4vw,56px)}
 .wall-h h3{font-size:clamp(26px,3.3vw,44px)}.wall-h h3 span{display:inline-block}.wall-h p{margin:0}
