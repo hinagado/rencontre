@@ -1,7 +1,7 @@
 {
 const $ = s => document.querySelector(s), ext = 'target="_blank" rel="noopener"';
-$('#feat').innerHTML = FEATURED.map(p => `<a href="${STORE}/items/${p.id}" ${ext}><span class="ph${p.white ? ' w' : ''}"><img loading="lazy" src="${PHOTO}${p.photo}" alt="" style="object-position:${p.pos}${p.zoom ? `;scale:${p.zoom};transform-origin:${p.pos};` : ''}"></span><span class="nm">${p.name.replace(/\|/g, '<wbr>')}</span><span class="tx">${p.text}</span><span class="pr"><span><b>${p.price.toLocaleString('ja-JP')}</b>円<small>税込</small></span><em>ストアで見る</em></span></a>`).join('');
-$('#wall').innerHTML = KIITO.map(p => `<a href="${STORE}/items/${p.id}" ${ext} aria-label="キイトストール2nd ${p.name}の商品ページ"><img loading="lazy" src="${PHOTO}${p.photo}" alt=""${p.top ? ` style="top:${p.top};scale:1.26;transform-origin:75% 34%"` : ''}><span>${p.name}</span></a>`).join('');
+$('#feat').innerHTML = FEATURED.map(p => `<a href="${STORE}/items/${p.id}" ${ext}><span class="ph"><img loading="lazy" src="${PHOTO}${p.photo}" alt="" style="object-position:${p.pos}"></span><span class="nm">${p.name.replace(/\|/g, '<wbr>')}</span><span class="tx">${p.text}</span><span class="sp">${p.spec.split('|').map(t => `<span class="nb">${t}</span>`).join('<wbr>')}</span><span class="pr"><span><b>${p.price.toLocaleString('ja-JP')}</b>円<small>税込</small></span><em>ストアで見る</em></span></a>`).join('');
+$('#wall').innerHTML = KIITO.map(p => `<a href="${STORE}/items/${p.id}" ${ext} aria-label="キイトストール2nd ${p.name}の商品ページ"><img loading="lazy" src="${PHOTO}${p.photo}" alt=""><span>${p.name}<i aria-hidden="true">→</i></span></a>`).join('');
 $('#kiito-price').textContent = KIITO_PRICE.toLocaleString('ja-JP');
 $('#kinds').innerHTML = KINDS.map(k => `<li><a href="${STORE}/categories/${k[1]}" ${ext}>${k[0]}</a></li>`).join('');
 
@@ -105,8 +105,10 @@ const loop = t => { draw(t); raf = seen && !still.matches ? requestAnimationFram
 new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && !raf && A) raf = requestAnimationFrame(loop); }).observe(cv);
 
 function back() {
-  const d = $('#damask'), W = d.clientWidth, H = d.clientHeight; if (!W) return; const c = paint(W, H, damask, 5, () => '#8a3a5c');
-  d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0);
+  document.querySelectorAll('.damask').forEach(d => {
+    const W = d.clientWidth, H = d.clientHeight; if (!W) return; const c = paint(W, H, damask, 5, () => d.dataset.ink);
+    d.width = c.width; d.height = c.height; d.getContext('2d').drawImage(c, 0, 0);
+  });
 }
 // 金糸の帯：左の亀甲が、右へ向かってダマスクに変わる
 function obi() {
